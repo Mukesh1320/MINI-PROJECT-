@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - SIEM Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            min-height: 100vh;
+        }
+        .settings-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px #185a9d33;
+            padding: 36px 32px 28px 32px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        .settings-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #185a9d;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            border: none;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+        }
+        .watched-apps-list {
+            margin-bottom: 18px;
+        }
+        .watched-app-item {
+            background: #f7f7fa;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .remove-btn {
+            background: #f44336;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+        .remove-btn:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-card">
+        <div class="settings-title"><i class="fa-solid fa-gear"></i> Settings</div>
+        <form method="post">
+            <div class="mb-3">
+                <label for="add_app" class="form-label">Add Watched App (e.g., brave.exe)</label>
+                <input type="text" class="form-control" id="add_app" name="add_app" placeholder="App name">
+            </div>
+            <button type="submit" class="btn btn-primary mb-3">Add App</button>
+        </form>
+        <div class="watched-apps-list">
+            <div class="mb-2"><b>Currently Watched Apps:</b></div>
+            {% for app, label in watched_apps.items() %}
+                <form method="post" style="display:inline;">
+                    <div class="watched-app-item">
+                        <span>{{ app }} <span style="color:#888;">{{ label }}</span></span>
+                        <input type="hidden" name="remove_app" value="{{ app }}">
+                        <button type="submit" class="remove-btn">Remove</button>
+                    </div>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/7e2e4e2e4e.js" crossorigin="anonymous"></script>
+</body>
+</html> 

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Monitor Dashboard</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            padding: 20px 0 16px 0;
+            text-align: center;
+            font-size: 2em;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 12px #0002;
+            font-weight: 700;
+            position: relative;
+        }
+        .navbar .logo {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 16px;
+            font-size: 1.2em;
+        }
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background: #fff;
+            box-shadow: 0 2px 8px #0001;
+        }
+        .nav-tabs button {
+            background: none;
+            border: none;
+            color: #185a9d;
+            padding: 16px 36px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tabs button.active, .nav-tabs button:hover {
+            background: #fcb69f33;
+            color: #43cea2;
+            border-bottom: 3px solid #43cea2;
+        }
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 36px 32px 32px 32px;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px #fcb69f55;
+        }
+        .home-section {
+            display: none;
+            text-align: center;
+        }
+        .home-section.active {
+            display: block;
+        }
+        .dashboard-section {
+            display: none;
+        }
+        .dashboard-section.active {
+            display: block;
+        }
+        .home-graphic {
+            margin: 32px auto 24px auto;
+            width: 200px;
+        }
+        .home-title {
+            font-size: 2.5em;
+            color: #185a9d;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .home-desc {
+            color: #555;
+            font-size: 1.15em;
+            margin-bottom: 24px;
+        }
+        .alert-card {
+            background: linear-gradient(90deg, #fcb69f 0%, #ffecd2 100%);
+            border-radius: 14px;
+            box-shadow: 0 4px 16px #fcb69f33;
+            margin-bottom: 22px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            border-left: 8px solid #43cea2;
+            transition: box-shadow 0.2s, transform 0.2s;
+            position: relative;
+        }
+        .alert-card.event { border-left-color: #ff9800; }
+        .alert-card.browser { border-left-color: #2196f3; }
+        .alert-card.error { border-left-color: #f44336; }
+        .alert-card:hover {
+            box-shadow: 0 8px 32px #43cea255;
+            transform: translateY(-2px) scale(1.01);
+        }
+        .alert-icon {
+            font-size: 2.3em;
+            min-width: 48px;
+            filter: drop-shadow(0 2px 4px #fff8);
+        }
+        .alert-content {
+            flex: 1;
+            font-size: 1.08em;
+        }
+        .browser-actions button {
+            margin-right: 8px;
+            padding: 7px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            font-weight: 600;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px #43cea255;
+        }
+        .browser-actions button:last-child {
+            background: linear-gradient(90deg, #f44336 0%, #ff9800 100%);
+        }
+        .browser-actions button:hover {
+            opacity: 0.92;
+            box-shadow: 0 4px 16px #185a9d33;
+        }
+        .status-pending { color: #ff9800; font-weight: bold; }
+        .status-denied { color: #f44336; font-weight: bold; }
+        .status-allowed { color: #43cea2; font-weight: bold; }
+        @media (max-width: 700px) {
+            .container { padding: 10px; }
+            .alert-card { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <span class="logo"><i class="fa-solid fa-shield-halved"></i></span> Security Monitor
+    </div>
+    <div class="nav-tabs">
+        <button id="homeTab" class="active" onclick="showSection('home')"><i class="fa fa-home"></i> Home</button>
+        <button id="dashboardTab" onclick="showSection('dashboard')"><i class="fa fa-gauge"></i> Dashboard</button>
+    </div>
+    <div class="container">
+        <div id="homeSection" class="home-section active">
+            <div class="home-graphic">
+                <!-- SVG illustration -->
+                <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="90" fill="#43cea2" fill-opacity="0.13"/>
+                  <rect x="50" y="70" width="100" height="60" rx="18" fill="#2196f3" fill-opacity="0.22"/>
+                  <rect x="70" y="90" width="60" height="40" rx="10" fill="#2196f3" fill-opacity="0.55"/>
+                  <rect x="90" y="110" width="20" height="10" rx="3" fill="#fff"/>
+                  <circle cx="100" cy="130" r="7" fill="#ffd700"/>
+                </svg>
+            </div>
+            <div class="home-title">Welcome to Security Monitor</div>
+            <div class="home-desc">
+                <i class="fa-solid fa-circle-info"></i> This tool helps you monitor risky system events and browser launches in real time.<br>
+                <i class="fa-solid fa-bolt"></i> Get instant alerts, allow or deny browser usage, and keep your system secure.<br>
+                <i class="fa-solid fa-chart-line"></i> View all activity and alerts on the Dashboard tab.
+            </div>
+        </div>
+        <div id="dashboardSection" class="dashboard-section">
+            <h2 style="color:#185a9d; margin-bottom:18px; font-weight:700;"><i class="fa fa-gauge"></i> Dashboard</h2>
+            <div id="alerts"></div>
+        </div>
+    </div>
+    <script>
+        function showSection(section) {
+            document.getElementById('homeSection').classList.remove('active');
+            document.getElementById('dashboardSection').classList.remove('active');
+            document.getElementById('homeTab').classList.remove('active');
+            document.getElementById('dashboardTab').classList.remove('active');
+            if (section === 'home') {
+                document.getElementById('homeSection').classList.add('active');
+                document.getElementById('homeTab').classList.add('active');
+            } else {
+                document.getElementById('dashboardSection').classList.add('active');
+                document.getElementById('dashboardTab').classList.add('active');
+            }
+        }
+        function fetchAlerts() {
+            fetch('/alerts').then(r => r.json()).then(alerts => {
+                const alertsDiv = document.getElementById('alerts');
+                if (!alertsDiv) return;
+                alertsDiv.innerHTML = '';
+                alerts.slice().reverse().forEach(alert => {
+                    let icon = '<i class="fa-solid fa-circle-exclamation alert-icon" style="color:#ff9800"></i>';
+                    let cardClass = 'alert-card event';
+                    if (alert.type === 'browser') {
+                        icon = '<i class="fa-solid fa-globe alert-icon" style="color:#2196f3"></i>';
+                        cardClass = 'alert-card browser';
+                    } else if (alert.type === 'error') {
+                        icon = '<i class="fa-solid fa-triangle-exclamation alert-icon" style="color:#f44336"></i>';
+                        cardClass = 'alert-card error';
+                    }
+                    let actions = '';
+                    if (alert.type === 'browser' && alert.status === 'pending') {
+                        actions = `<span class='browser-actions'><button onclick=\"browserAction('${alert.app}','allow')\"><i class='fa fa-check'></i> Allow</button><button onclick=\"browserAction('${alert.app}','deny')\"><i class='fa fa-ban'></i> Deny</button></span>`;
+                    }
+                    let status = '';
+                    if (alert.type === 'browser') {
+                        status = `<span class='status-${alert.status}'>${alert.status}</span>`;
+                    }
+                    alertsDiv.innerHTML += `
+                        <div class="${cardClass}">
+                            ${icon}
+                            <div class="alert-content">
+                                ${alert.type === 'event' ? `<b>Event:</b> ${alert.explanation}<br><b>Time:</b> ${alert.time}<br><b>Info:</b> ${alert.info}` : ''}
+                                ${alert.type === 'browser' ? `<b>Browser:</b> ${alert.label}<br><b>Time:</b> ${alert.time}<br><b>Status:</b> ${status} ${actions}` : ''}
+                                ${alert.type === 'error' ? `<b>Error:</b> ${alert.msg}` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+        }
+        function browserAction(app, action) {
+            fetch('/browser_action', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ app, action })
+            }).then(() => fetchAlerts());
+        }
+        setInterval(fetchAlerts, 2000);
+        fetchAlerts();
+    </script>
+</body>
+</html> 
